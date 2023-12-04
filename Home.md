@@ -113,7 +113,7 @@ graph LR;
     process_bin_lop_get-->out_bin_lop_get_response;
     complete_nread_binary-->process_bin_sop_create;
     complete_nread_binary-->process_bin_sop_prepare_nread;
-    bin_reading_sop_nread_complete-->process_bin_sop_nread_complete;
+    process_bin_sop_prepare_nread-->process_bin_sop_nread_complete;
     complete_nread_binary-->process_bin_sop_get;
     process_bin_sop_get-->out_bin_sop_get_response;
     complete_nread_binary-->process_bin_bop_create;
@@ -129,4 +129,23 @@ graph LR;
     complete_nread_binary-->process_bin_bop_prepare_nread_keys;
     process_bin_bop_prepare_nread_keys-->process_bin_bop_nread_keys_complete;
     complete_nread_binary-->process_bin_unknown_packet;
+```
+
+## STM
+```mermaid
+graph LR;
+    conn_listening --> conn_new_cmd;
+    conn_new_cmd --> conn_waiting;
+    conn_waiting --> conn_read;
+    conn_read --> conn_parse_cmd;
+    conn_read --> conn_waiting;
+    conn_nread --> conn_write;
+    conn_parse_cmd --> conn_waiting;
+    conn_parse_cmd --> conn_swallow;
+    conn_parse_cmd --> conn_nread;
+    conn_parse_cmd --> conn_write;
+    conn_parse_cmd --> conn_mwrite;
+    conn_write --> conn_mwrite;
+    conn_mwrite --> conn_new_cmd;
+    conn_swallow --> conn_new_cmd;
 ```
